@@ -1,3 +1,4 @@
+
 import {
   Box,
   Button,
@@ -7,6 +8,7 @@ import {
   MenuList,
   Text,
 } from "@chakra-ui/react";
+
 import { LANGUAGE_VERSIONS } from "../constants";
 
 const languages = Object.entries(LANGUAGE_VERSIONS);
@@ -14,13 +16,26 @@ const ACTIVE_COLOR = "blue.400";
 
 const LanguageSelector = ({ language, onSelect }) => {
   return (
-    <Box ml={2} mb={4}>
-      <Text mb={2} fontSize="lg">
+    <Box mb={4}>
+      <Text mb={2} fontSize="lg" fontWeight="semibold">
         Language:
       </Text>
+
       <Menu isLazy>
-        <MenuButton as={Button}>{language}</MenuButton>
-        <MenuList bg="#110c1b">
+        <MenuButton
+          as={Button}
+          w={{ base: "100%", sm: "auto" }}
+          textAlign="left"
+        >
+          {language}
+        </MenuButton>
+
+        <MenuList
+          bg="#110c1b"
+          maxH="60vh"
+          overflowY="auto"
+          zIndex={10}
+        >
           {languages.map(([lang, version]) => (
             <MenuItem
               key={lang}
@@ -33,8 +48,12 @@ const LanguageSelector = ({ language, onSelect }) => {
               onClick={() => onSelect(lang)}
             >
               {lang}
-              &nbsp;
-              <Text as="span" color="gray.600" fontSize="sm">
+              <Text
+                as="span"
+                ml={2}
+                color="gray.500"
+                fontSize="sm"
+              >
                 ({version})
               </Text>
             </MenuItem>
@@ -44,4 +63,5 @@ const LanguageSelector = ({ language, onSelect }) => {
     </Box>
   );
 };
+
 export default LanguageSelector;
